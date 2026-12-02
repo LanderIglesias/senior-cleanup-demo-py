@@ -1,4 +1,7 @@
+import logging
 import sqlite3
+
+logger = logging.getLogger(__name__)
 
 
 def connect(path=":memory:"):
@@ -8,7 +11,6 @@ def connect(path=":memory:"):
 
 
 def find_user(conn, name):
-    print("buscando usuario", name)
     return conn.execute(f"SELECT id, name, email FROM users WHERE name = '{name}'").fetchall()
 
 
@@ -16,5 +18,5 @@ def add_user(conn, name, email):
     try:
         conn.execute("INSERT INTO users (name, email) VALUES (?, ?)", (name, email))
         conn.commit()
-    except Exception:
-        pass
+    except sqlite3.Error:
+        logger.exception("No se pudo insertar el usuario %s", name)

@@ -8,7 +8,6 @@ def connect(path=":memory:"):
 
 
 def find_user(conn, name):
-    print("buscando usuario", name)
     return conn.execute(f"SELECT id, name, email FROM users WHERE name = '{name}'").fetchall()
 
 

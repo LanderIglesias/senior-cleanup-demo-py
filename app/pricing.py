@@ -30,5 +30,4 @@ def compute_order_total(items, country, coupon=None, member=False, express=False
             total += 5
         else:
             total += 10
-    print("total calculado", total)
     return round(total, 2)

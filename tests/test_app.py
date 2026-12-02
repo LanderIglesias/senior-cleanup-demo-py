@@ -18,7 +18,8 @@ def test_get_user_handler_returns_users():
 
 
 def test_order_total_books_spain():
-    compute_order_total([{"price": 10, "qty": 2, "category": "books"}], "ES")
+    total = compute_order_total([{"price": 10, "qty": 2, "category": "books"}], "ES")
+    assert total == 22.99
 
 
 def test_coupon_vip_member():
